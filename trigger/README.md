@@ -12,7 +12,7 @@ cron ──▶ trigger.dev task ──▶ clone repo ──▶ scrape + VERIFY �
 |---|---|---|---|---|
 | `link-rot-check` | Mon 07:23 UTC | **live (Phase 1)** | none | Rolling report issue; never edits content |
 | `star-refresh` | 1st of month 08:17 UTC | **live (Phase 1)** | none | Draft PR, `bot:mechanical` label — safe to auto-merge |
-| `events-refresh` | weekly | Phase 2 | Sonnet | Draft PR updating `events/events.json` |
+| `events-refresh` | Tue 07:41 UTC | **implemented (Phase 2)** | Sonnet | Draft PR updating `events/events.json` |
 | `leaderboard-refresh` | weekly | Phase 3 | Sonnet (extraction only) | Draft PR updating `benchmarks.md` tables |
 | `research-ingest` | weekly | Phase 3 | Sonnet + verification pass | Draft PR adding Research Notes entries |
 | `project-scout` | 2×/week | Phase 4 | Sonnet | Digest **issue** (never direct edits) |
@@ -64,7 +64,7 @@ Tasks are plain TypeScript in `src/tasks/`, shared helpers in `src/lib/`. Each t
 
 ## Roadmap
 
-- **Phase 2 — events-refresh.** Port the proven scrape set (lu.ma calendar API, tech-europe parser, Cerebral Valley, ai.engineer) into `lib/sources/`; Sonnet filters for agentic-engineering relevance; prune past events; verify every URL; one weekly draft PR.
+- **Phase 2 — events-refresh.** ✅ Implemented (`src/tasks/events-refresh.ts`). Deterministic scrapers in `lib/sources/` (lu.ma calendar API for tech-europe + nebius, Cerebral Valley JSON-LD, ai.engineer homepage parser); Sonnet (`FLEET_MODEL`) filters for agentic-engineering relevance and extracts prose dates, with every model output re-validated in code (URLs must match scraped candidates, dates must match source-stated dates, coordinates bounded); past candidates pruned before judgment (existing past entries stay as history — the page filters client-side); every added URL passes `assertLiveUrl`; one weekly draft PR with full evidence. Needs `ANTHROPIC_API_KEY` + `FLEET_MODEL` set in the trigger.dev dashboard before deploy.
 - **Phase 3 — leaderboard-refresh + research-ingest.** Terminal Bench / SWE-bench / Arena tables with scrape-date stamps; Anthropic + LangChain blog ingestion in the Research Notes structured format with quote verification against fetched text.
 - **Phase 4 — project-scout + top-picks-retier.** Watch-tier candidate digests; the quarterly re-tier draft the Top Picks methodology promises.
 - **Later:** webhook triggers (e.g. a source publishing → immediate ingest) via trigger.dev's verified webhooks; `needsApproval` pauses for any destructive step.
