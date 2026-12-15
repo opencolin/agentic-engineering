@@ -47,7 +47,7 @@ Encoded in code, learned from production incidents on this site:
 4. In the trigger.dev dashboard → Environment variables, set:
    - `SITE_GITHUB_TOKEN` — fine-grained PAT, **this repo only**, permissions: Contents RW, Pull requests RW, Issues RW
    - `FLEET_MODEL` — e.g. `claude-sonnet-4-5` (Phase 2+)
-   - `ANTHROPIC_API_KEY` (Phase 2+)
+   - `AISA_API_KEY` (Phase 2+) — AIsa (aisa.one) key; LLM calls go through AIsa’s Anthropic-compatible gateway at `https://api.aisa.one`
 5. `npm run dev` to test locally (triggers run against your machine), `npm run deploy` to ship.
 6. Optional: enable auto-merge for `bot:mechanical`-labeled PRs in repo settings; wire trigger.dev Alerts → Slack.
 
@@ -64,7 +64,7 @@ Tasks are plain TypeScript in `src/tasks/`, shared helpers in `src/lib/`. Each t
 
 ## Roadmap
 
-- **Phase 2 — events-refresh.** ✅ Implemented (`src/tasks/events-refresh.ts`). Deterministic scrapers in `lib/sources/` (lu.ma calendar API for tech-europe + nebius, Cerebral Valley JSON-LD, ai.engineer homepage parser); Sonnet (`FLEET_MODEL`) filters for agentic-engineering relevance and extracts prose dates, with every model output re-validated in code (URLs must match scraped candidates, dates must match source-stated dates, coordinates bounded); past candidates pruned before judgment (existing past entries stay as history — the page filters client-side); every added URL passes `assertLiveUrl`; one weekly draft PR with full evidence. Needs `ANTHROPIC_API_KEY` + `FLEET_MODEL` set in the trigger.dev dashboard before deploy.
+- **Phase 2 — events-refresh.** ✅ Implemented (`src/tasks/events-refresh.ts`). Deterministic scrapers in `lib/sources/` (lu.ma calendar API for tech-europe + nebius, Cerebral Valley JSON-LD, ai.engineer homepage parser); Sonnet (`FLEET_MODEL`) filters for agentic-engineering relevance and extracts prose dates, with every model output re-validated in code (URLs must match scraped candidates, dates must match source-stated dates, coordinates bounded); past candidates pruned before judgment (existing past entries stay as history — the page filters client-side); every added URL passes `assertLiveUrl`; one weekly draft PR with full evidence. Needs `AISA_API_KEY` + `FLEET_MODEL` set in the trigger.dev dashboard before deploy.
 - **Phase 3 — leaderboard-refresh + research-ingest.** Terminal Bench / SWE-bench / Arena tables with scrape-date stamps; Anthropic + LangChain blog ingestion in the Research Notes structured format with quote verification against fetched text.
 - **Phase 4 — project-scout + top-picks-retier.** Watch-tier candidate digests; the quarterly re-tier draft the Top Picks methodology promises.
 - **Later:** webhook triggers (e.g. a source publishing → immediate ingest) via trigger.dev's verified webhooks; `needsApproval` pauses for any destructive step.
