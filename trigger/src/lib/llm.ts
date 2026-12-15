@@ -1,10 +1,14 @@
 /**
- * Minimal Anthropic Messages API client for the fleet's bounded judgment calls.
+ * Minimal Messages API client for the fleet's bounded judgment calls, routed
+ * through AIsa (aisa.one) — an Anthropic-compatible gateway. Base URL
+ * https://api.aisa.one, endpoint POST /v1/messages, auth via
+ * `Authorization: Bearer $AISA_API_KEY` (the API also accepts x-api-key).
  *
  * Fleet model policy (trigger/README.md § Model policy): tasks run on the model
- * named by the FLEET_MODEL env var — Sonnet by default. No SDK dependency; the
- * calls here are single-turn JSON-in/JSON-out, and fetch keeps the trigger
- * project zero-dep beyond @trigger.dev/sdk.
+ * named by the FLEET_MODEL env var — Sonnet by default (AIsa model ids follow
+ * Anthropic's, e.g. claude-sonnet-4-5-20250929; GET /v1/models lists them).
+ * No SDK dependency; the calls here are single-turn JSON-in/JSON-out, and
+ * fetch keeps the trigger project zero-dep beyond @trigger.dev/sdk.
  *
  * Escalation policy is implemented by the CALLER: if code-level validation of
  * the model's output fails twice, the run fails loudly (alert → human). This
@@ -27,10 +31,10 @@ export async function sonnetText(opts: {
   maxTokens?: number;
   model?: string; // per-task override; defaults to FLEET_MODEL
 }): Promise<string> {
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
+  const res = await fetch("https://api.aisa.one/v1/messages", {
     method: "POST",
     headers: {
-      "x-api-key": env("ANTHROPIC_API_KEY"),
+      authorization: `Bearer ${env("AISA_API_KEY")}`,
       "anthropic-version": "2023-06-01",
       "content-type": "application/json",
     },
@@ -43,11 +47,11 @@ export async function sonnetText(opts: {
   });
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`Anthropic API → ${res.status}: ${text.slice(0, 500)}`);
+    throw new Error(`AIsa messages API → ${res.status}: ${text.slice(0, 500)}`);
   }
   const data = (await res.json()) as { content?: Array<{ type: string; text?: string }> };
   const text = data.content?.find((b) => b.type === "text")?.text;
-  if (!text) throw new Error("Anthropic API returned no text block");
+  if (!text) throw new Error("AIsa messages API returned no text block");
   return text;
 }
 
