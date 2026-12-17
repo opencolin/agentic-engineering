@@ -188,7 +188,7 @@ Stripe's internal coding-agent fleet ships 1,300+ merged PRs/week through a mult
 Anthropic's [Auto Mode](https://www.anthropic.com/engineering/claude-code-auto-mode) (2025) is the design point for a single-developer / IDE-resident agent. The deployment-relevant primitives:
 
 - **Tiered permissions** — read-only (`Read`, `Glob`, `Grep`) auto-approved; mutations (`Edit`, `Write`, `Bash`) escalate by default until you mark them safe; destructive operations (force-push, root-level `rm`) keep human-in-the-loop forever.
-- **Sandboxing** ([*Beyond Permission Prompts*](https://www.anthropic.com/engineering/sandboxing-claude-code)) bounds blast radius so the per-action question becomes "can this be undone?" rather than "is this safe?"
+- **Sandboxing** ([*Beyond Permission Prompts*](https://www.anthropic.com/engineering/claude-code-sandboxing)) bounds blast radius so the per-action question becomes "can this be undone?" rather than "is this safe?"
 - **Conversation-level budget** is the kill switch — sessions terminate at the configured turn / token cap.
 
 ### Production Agents Self-Heal (LangChain)
@@ -257,7 +257,7 @@ The Anthropic Building Effective Agents framing applies: *successful agent imple
 
 - [Anthropic — Building Effective Agents (2024)](https://www.anthropic.com/research/building-effective-agents)
 - [Anthropic — Claude Code Auto Mode: a Safer Way to Skip Permissions](https://www.anthropic.com/engineering/claude-code-auto-mode)
-- [Anthropic — Beyond Permission Prompts: Sandboxing Claude Code](https://www.anthropic.com/engineering/sandboxing-claude-code)
+- [Anthropic — Beyond Permission Prompts: Sandboxing Claude Code](https://www.anthropic.com/engineering/claude-code-sandboxing)
 - [Anthropic — How We Built Our Multi-Agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [Anthropic — Demystifying Evals for AI Agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 - [LangChain — Agent Evaluation Readiness Checklist](https://www.langchain.com/blog/agent-evaluation-readiness-checklist)
