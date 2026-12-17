@@ -356,13 +356,13 @@ Outside Vercel he's also one of the most followed Next.js / React educators; tha
 
 Co-founder & CTO of Sourcegraph, the company that's been building code intelligence at scale since 2013 and which now ships **[Amp](https://ampcode.com/)** (formerly Cody) — one of the major frontier coding agents that appears regularly on Terminal Bench and SWE-bench leaderboards. Liu's value as a Who's Who entry: he's been thinking about *the code-search-and-context problem that agents need solved* longer than anyone in this list. Sourcegraph's code graph is the substrate underneath Amp; the way Amp does multi-repo coding, code-graph context, and large-codebase reasoning is several years ahead of newer entrants that started after the model wave.
 
-Background: Stanford CS, Palantir before Sourcegraph. Hosts the **[Sourcegraph Dev Tools podcast](https://about.sourcegraph.com/podcast/)**, which is one of the few places senior code-intelligence people speak publicly about how this stuff actually works at scale.
+Background: Stanford CS, Palantir before Sourcegraph. Hosts the **[Sourcegraph Dev Tools podcast](https://sourcegraph.com/podcast)**, which is one of the few places senior code-intelligence people speak publicly about how this stuff actually works at scale.
 
 **Key works to know:**
 
 - [Amp](https://ampcode.com/) — the agent
 - Sourcegraph's [code graph](https://sourcegraph.com/) — the substrate
-- [Dev Tools Time podcast](https://about.sourcegraph.com/podcast/) and [Sourcegraph blog](https://sourcegraph.com/blog/)
+- [Dev Tools Time podcast](https://sourcegraph.com/podcast) and [Sourcegraph blog](https://sourcegraph.com/blog/)
 - [beyang.org](https://beyang.org/) for personal essays
 
 **Start here:** Try Amp on a real multi-repo refactor that touches three or more services. You'll learn more about why "code graph context" matters than from any number of blog posts.
@@ -449,16 +449,16 @@ Career: NVIDIA NeMo (LLM platform), Snorkel AI, Netflix; taught ML Systems at St
 
 > ✍️ Chronicler / 🔨 Operator · Senior AI Developer Relations Engineer, Google DeepMind (formerly Hugging Face) · [philschmid.de](https://philschmid.de) · [@_philschmid](https://twitter.com/_philschmid)
 
-The recipe author. Schmid posts working-code-first walkthroughs of whatever's frontier *that week* — function calling, MCP servers, Deep Research integrations, subagent patterns, RAG pipelines — and his posts ship faster than the official docs they end up replacing in practitioners' bookmarks. Recent landmark: "*[How Agents Manage Other Agents: Four Subagents Patterns in 2026](https://www.philschmid.de/agents-manage-agents)*", which catalogues the supervisor / parallel-workers / orchestrator / hierarchical decompositions in a single canonical reference. Roadmap-relevant: when you need to actually wire up the *thing*, his page is the most reliable starting point for the API-level glue code.
+The recipe author. Schmid posts working-code-first walkthroughs of whatever's frontier *that week* — function calling, MCP servers, Deep Research integrations, subagent patterns, RAG pipelines — and his posts ship faster than the official docs they end up replacing in practitioners' bookmarks. Recent landmark: "*[How Agents Manage Other Agents: Four Subagents Patterns in 2026](https://www.philschmid.de/subagent-patterns-2026)*", which catalogues the supervisor / parallel-workers / orchestrator / hierarchical decompositions in a single canonical reference. Roadmap-relevant: when you need to actually wire up the *thing*, his page is the most reliable starting point for the API-level glue code.
 
 Career: Hugging Face DevRel from the early days (the [HF Transformers SageMaker integration](https://huggingface.co/blog/sagemaker-distributed-training-seq2seq) work was his), moved to Google DeepMind in 2025 to do the same for the Gemini API. High cadence (multiple posts/month), all with reproducible code.
 
 **Key works to know:**
 
-- *[How Agents Manage Other Agents](https://www.philschmid.de/agents-manage-agents)* — the four-pattern reference for subagent design
-- *[How to use Deep Research with the Gemini API](https://www.philschmid.de/gemini-deep-research)* — practitioner walkthrough
+- *[How Agents Manage Other Agents](https://www.philschmid.de/subagent-patterns-2026)* — the four-pattern reference for subagent design
+- *[How to use Deep Research with the Gemini API](https://www.philschmid.de/gemini-deep-research-getting-started)* — practitioner walkthrough
 - *[How to correctly use MCP servers with your AI Agents](https://www.philschmid.de/mcp-introduction)* — MCP integration recipe
-- His [tutorial archive](https://philschmid.de/posts) generally — high-frequency, code-heavy, opinionated
+- His [tutorial archive](https://www.philschmid.de/) generally — high-frequency, code-heavy, opinionated
 
 **Start here:** *How Agents Manage Other Agents* if you're designing a multi-agent system. Otherwise pick the tutorial that matches whatever API you're integrating right now — odds are he's posted about it.
 
@@ -475,9 +475,9 @@ Career: PhD in deep learning; runs Deep (Learning) Focus as a parallel writing p
 **Key works to know:**
 
 - The [Deep (Learning) Focus archive](https://cameronrwolfe.substack.com/archive) — month-by-month explainers, browse by topic
-- His [primers on LLM training](https://cameronrwolfe.substack.com/p/the-basics-of-llms) — the structured foundational set
-- *[Mixture-of-Experts (MoE) LLMs](https://cameronrwolfe.substack.com/p/mixture-of-experts-llms)* — the canonical explainer for the MoE architectures used by DeepSeek / Qwen / Kimi / GLM (relevant to [Models](models.md))
-- *[Reasoning LLMs](https://cameronrwolfe.substack.com/p/reasoning-llms)* — survey of test-time-compute reasoning models
+- His [primers on LLM training](https://cameronrwolfe.substack.com/p/language-model-training-and-inference) — the structured foundational set
+- *[Mixture-of-Experts (MoE) LLMs](https://cameronrwolfe.substack.com/p/moe-llms)* — the canonical explainer for the MoE architectures used by DeepSeek / Qwen / Kimi / GLM (relevant to [Models](models.md))
+- *[Reasoning LLMs](https://cameronrwolfe.substack.com/p/demystifying-reasoning-models)* — survey of test-time-compute reasoning models
 
 **Start here:** Pick the most recent post matching whatever you're trying to understand at the model layer. If you want a foundational entry point, *The Basics of LLMs* is the place.
 
