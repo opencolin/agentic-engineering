@@ -34,6 +34,8 @@ Ordered by GitHub stars (descending).
 - [Composio Agent Orchestrator](#composio-agent-orchestrator) — 7.2K stars, best multi-agent parallelization
 - [AgentField](#agentfield) — 2K stars, open-source control plane with three nested failure loops
 - [Patchwork](#patchwork) — 1.6K stars, patchflows, closest open-source analog to Stripe's blueprints
+- [Sakana Code](#sakana-code) — new Dec 2026, Sakana AI's plugin-swappable harness with trained-in model routing (Fugu Max v2)
+- [Lumo Code](#lumo-code) — new Dec 2026, Proton's privacy-first terminal agent with local-model support
 
 ### Frameworks & SDKs
 
@@ -1564,6 +1566,33 @@ L1 (8 leadership agents reporting to the boss): Product Manager, Tech Lead, Desi
 
 ---
 
+## Sakana Code
+
+- **Type:** Open Source (core engine + CLI, Apache 2.0)
+- **GitHub:** https://github.com/SakanaAI/SakanaCode · **Docs:** https://sakana.ai/code/
+- **Origin:** Sakana AI (Tokyo); released December 15, 2026 alongside Fugu Max v2
+- **Sources:** [Release post](https://sakana.ai/sakana-code-release/) · [Product page](https://sakana.ai/code/)
+
+Sakana AI's open-source coding agent, framed explicitly as a *harness* — the layer that manages context, tool calls, and multi-step work. The control loop, toolset, middleware, and UI are all swappable as plugins; the system-prompt template is user-readable and rewritable; custom middleware can be written in WebAssembly. Desktop app is macOS-only; the CLI runs on macOS and Linux (Windows promised, no date).
+
+The differentiating bet is **model routing as a trained capability, not config**: the default model, **Fugu Max v2** ($1.00/M input, $4.50/M output, $0.10/M cached input), is an orchestration model trained end-to-end to send each piece of work to a suitable model from a mix of open, closed, and custom models, and to re-route mid-response on provider outage or terminal failure. Compare the [5-rule cost-discipline pattern](models.md#decision-rule-before-you-read-the-tables) — this moves that routing decision into the weights.
+
+**Benchmark caveats, per Sakana's own release post:** the headline 75.4% average (at $0.57/task) is vendor-run (3 repetitions per task) against competitor scores pulled from third-party leaderboards under their own settings; SWE-Fish 2.0 is an internal benchmark; SWE-PolyBench was excluded from the average after some runs lacked network isolation and agents downloaded reference fixes; and on Terminal-Bench-Science 0.1 the post itself concedes GPT-6.2 Astra scores clearly higher. Independent verification pending — treat as directional.
+
+---
+
+## Lumo Code
+
+- **Type:** Open Source
+- **GitHub:** https://github.com/ProtonLumo/lumo-code · **Docs:** https://proton.me/lumo/code
+- **Origin:** Proton; launched December 10, 2026 alongside the Lumo API
+
+Proton's terminal coding agent, positioned on privacy. Plain-language task in; it reads project files, makes changes, runs tests, and shows its work, with review-and-comment on diffs (Ctrl-R). Plan and Ask modes bound what it can do without permission. Supports Skills, memory, and MCP. **Hunting mode** monitors connected sources for errors and prepares draft merge requests — but never merges without approval, a conservative default worth noting against the [feedback-loop patterns](patterns.md).
+
+Models: Lumo's own (paid plans; Ultra includes $50/month API credits), other providers via BYO API keys (OpenAI, Anthropic, Google, DeepSeek), or fully local via Ollama / LM Studio — the local-model path is the point for Proton's audience.
+
+---
+
 ## Terminal coding CLIs
 
 The surface agents an engineer actually types into. Most of these are CLI harnesses around frontier models — you pick the CLI (the scaffolding, UX, permissions model, tool wiring) and plug in whichever model makes sense for the task. This is the list behind [Docking Station](https://github.com/opencolin/dockingstation), the containerized dev environment that ships all 25 of them side-by-side.
@@ -1585,6 +1614,8 @@ The short version: harness is the differentiator, not the model. Benchmark top-3
 | **Junie CLI** (`junie`) | JetBrains | JetBrains' terminal agent | [junie.jetbrains.com](https://junie.jetbrains.com) |
 | **OpenCode** (`opencode`) | Community | Multi-model TUI assistant (165K stars) | [opencode.ai](https://opencode.ai/docs) |
 | **Qwen Code** (`qwen`) | Alibaba | Qwen-backed coding assistant | [github.com/QwenLM/qwen-code](https://github.com/QwenLM/qwen-code) |
+| **Sakana Code** | Sakana AI | Plugin-swappable harness; Fugu Max v2 trained-in model routing | [sakana.ai/code](https://sakana.ai/code/) |
+| **Lumo Code** | Proton | Privacy-first terminal agent, local models via Ollama / LM Studio | [proton.me/lumo/code](https://proton.me/lumo/code) |
 | **Amazon Q CLI** (`q`) | AWS | AWS-integrated coding + cloud agent | [aws.amazon.com/q](https://aws.amazon.com/q) |
 | **Grok CLI** (`grok`) | Community | Open-source Grok terminal assistant | [github.com/superagent-ai/grok-cli](https://github.com/superagent-ai/grok-cli) |
 | **T3 Code** (`t3`) | Ping.gg / Theo | Coding-agent workspace launcher | [github.com/pingdotgg/t3code](https://github.com/pingdotgg/t3code) |

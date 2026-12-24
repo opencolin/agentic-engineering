@@ -40,6 +40,8 @@ Per-system deep dives across 30+ agentic engineering products.
 - [Crabbox](approaches.md#crabbox)
 - [Clawpatch](approaches.md#clawpatch)
 - [ClawSweeper](approaches.md#clawsweeper)
+- [Sakana Code](approaches.md#sakana-code)
+- [Lumo Code](approaches.md#lumo-code)
 
 ### Cross-cutting sections inside Approaches
 
@@ -108,6 +110,7 @@ The named discipline of curating what's in the LLM context window.
 How to write tools agents use well — starting with MCP as the assumed wire format.
 
 - [MCP — the wire format you're writing tools in](tool-design.md#mcp-the-wire-format-youre-writing-tools-in) — the protocol that won, runtimes (Arcade, Composio), reading list
+- [Beyond software: the Model Hardware Standard (MHS)](tool-design.md#beyond-software-the-model-hardware-standard-mhs) — Anthropic/Arm spec for agents operating physical devices
 - [What "good tool design" actually means](tool-design.md#what-good-tool-design-actually-means)
 - [Consolidate, don't expose your API surface](tool-design.md#1-consolidate-dont-expose-your-api-surface)
 - [Compress every response](tool-design.md#2-compress-every-response) — ResponseFormat enums (206 → 72 tokens)
@@ -262,7 +265,7 @@ The execution-environment layer.
 - [Code Execution Sandboxes](infrastructure.md#code-execution-sandboxes) — quick-ref table
 - [Turnkey Managed Platforms](infrastructure.md#turnkey-managed-platforms) — OpenClaw-native, enterprise hubs, no-code builders, [Autonomous Coding Agents](infrastructure.md#autonomous-coding-agents), visual IDEs
 - [Agent-Optimized Hosting](infrastructure.md#agent-optimized-hosting)
-- [Agent Orchestration](infrastructure.md#agent-orchestration) — durable execution, cloud workflows, [agent-specific frameworks](infrastructure.md#agent-specific-orchestration-frameworks), data/ML orchestrators
+- [Agent Orchestration](infrastructure.md#agent-orchestration) — durable execution, cloud workflows, [agent-specific frameworks](infrastructure.md#agent-specific-orchestration-frameworks), data/ML orchestrators, [local resource schedulers](infrastructure.md#local-resource-schedulers) (Takt)
 - [Cloud Mac Hosting](infrastructure.md#cloud-mac-hosting)
 - [CI Runners for Agent Iteration](infrastructure.md#ci-runners-for-agent-iteration) — Blacksmith, Tenki Runners, Depot, Namespace, BuildJet, RunsOn, Ubicloud
 - [Self-Hosted Infrastructure](infrastructure.md#self-hosted-infrastructure) — GPU clouds, general clouds, [VPS for agents](infrastructure.md#vps-for-agents)
