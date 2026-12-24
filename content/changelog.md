@@ -132,6 +132,12 @@ Publication dates of the primary sources that informed the polished pages. Compi
 
 ## Site additions
 
+## 2026-12-24
+
+### Weekly new-projects scan — Sakana Code, Lumo Code, Takt, Model Hardware Standard
+
+[PR #65](https://github.com/opencolin/agentic-engineering/pull/65) — First run of the weekly new-projects scan (week ending Dec 21). [Sakana Code](approaches.md#sakana-code) and [Lumo Code](approaches.md#lumo-code) join Approaches and the terminal-CLI table; [Takt](infrastructure.md#local-resource-schedulers) starts a Local Resource Schedulers micro-category in Infrastructure; the [Model Hardware Standard](tool-design.md#beyond-software-the-model-hardware-standard-mhs) (Anthropic + Arm) lands in Tool Design as MCP's hardware sibling.
+
 ## 2026-07-15
 
 ### New "Agent Desktops" page
