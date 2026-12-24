@@ -115,14 +115,28 @@ Publication dates of the primary sources that informed the polished pages. Compi
   *Most concrete public reverse-engineering of Claude Code's harness — transferable blueprint*
 - `2026-05-25` — [Andrej Karpathy joins Anthropic](https://x.com/karpathy/status/2056753169888334312)
   *Industry-signal post: the person who coined "vibe coding" and "agentic engineering" returns to R&D inside the lab that publishes most of the primary sources on this page*
+- `2026-12-07` — [Takt](https://takt.now/)
+  *Local resource scheduler for coding-agent workloads — first entry in the "schedule agents across your own machines" micro-category*
+- `2026-12-10` — [Lumo Code (Proton)](https://proton.me/lumo/code)
+  *Privacy-first terminal coding agent from Proton, open source, local models via Ollama / LM Studio*
+- `2026-12-15` — [Sakana Code and Fugu Max v2 release post](https://sakana.ai/sakana-code-release/)
+  *Open-source plugin-swappable harness + an orchestration model with trained-in cross-model routing — and unusually candid benchmark caveats*
+- `2026-12-16` — [Model Hardware Standard, with Arm](https://www.anthropic.com/news/model-hardware-standard-arm)
+  *Anthropic/Arm/Janelia spec for agents safely operating physical devices — the MCP moment for hardware, research preview*
 
-**Total: 45 dated primary sources.** See [Research Notes](research-notes.md) for the full structured digest per source (key claims, frameworks named, quotable lines, frameworks/concepts cataloged).
+**Total: 49 dated primary sources.** See [Research Notes](research-notes.md) for the full structured digest per source (key claims, frameworks named, quotable lines, frameworks/concepts cataloged).
 
 **Sources not in this timeline:** vendor / framework docs pages (no single publish date — continuously updated); GitHub repo READMEs (use last-commit date if needed); blog/newsletter homepages (use most-recent-post date); YouTube channels and podcast index pages. All catalogued in [Research Notes](research-notes.md) regardless.
 
 ---
 
 ## Site additions
+
+## 2026-12-24
+
+### Weekly new-projects scan — Sakana Code, Lumo Code, Takt, Model Hardware Standard
+
+[PR #65](https://github.com/opencolin/agentic-engineering/pull/65) — First run of the weekly new-projects scan (week ending Dec 21). [Sakana Code](approaches.md#sakana-code) and [Lumo Code](approaches.md#lumo-code) join Approaches and the terminal-CLI table; [Takt](infrastructure.md#local-resource-schedulers) starts a Local Resource Schedulers micro-category in Infrastructure; the [Model Hardware Standard](tool-design.md#beyond-software-the-model-hardware-standard-mhs) (Anthropic + Arm) lands in Tool Design as MCP's hardware sibling.
 
 ## 2026-07-15
 

@@ -353,6 +353,8 @@ Per-system deep dives across 30+ agentic engineering products.
 - [Crabbox](approaches.md#crabbox)
 - [Clawpatch](approaches.md#clawpatch)
 - [ClawSweeper](approaches.md#clawsweeper)
+- [Sakana Code](approaches.md#sakana-code)
+- [Lumo Code](approaches.md#lumo-code)
 
 ### Cross-cutting sections inside Approaches
 
@@ -421,6 +423,7 @@ The named discipline of curating what's in the LLM context window.
 How to write tools agents use well — starting with MCP as the assumed wire format.
 
 - [MCP — the wire format you're writing tools in](tool-design.md#mcp-the-wire-format-youre-writing-tools-in) — the protocol that won, runtimes (Arcade, Composio), reading list
+- [Beyond software: the Model Hardware Standard (MHS)](tool-design.md#beyond-software-the-model-hardware-standard-mhs) — Anthropic/Arm spec for agents operating physical devices
 - [What "good tool design" actually means](tool-design.md#what-good-tool-design-actually-means)
 - [Consolidate, don't expose your API surface](tool-design.md#1-consolidate-dont-expose-your-api-surface)
 - [Compress every response](tool-design.md#2-compress-every-response) — ResponseFormat enums (206 → 72 tokens)
@@ -575,7 +578,7 @@ The execution-environment layer.
 - [Code Execution Sandboxes](infrastructure.md#code-execution-sandboxes) — quick-ref table
 - [Turnkey Managed Platforms](infrastructure.md#turnkey-managed-platforms) — OpenClaw-native, enterprise hubs, no-code builders, [Autonomous Coding Agents](infrastructure.md#autonomous-coding-agents), visual IDEs
 - [Agent-Optimized Hosting](infrastructure.md#agent-optimized-hosting)
-- [Agent Orchestration](infrastructure.md#agent-orchestration) — durable execution, cloud workflows, [agent-specific frameworks](infrastructure.md#agent-specific-orchestration-frameworks), data/ML orchestrators
+- [Agent Orchestration](infrastructure.md#agent-orchestration) — durable execution, cloud workflows, [agent-specific frameworks](infrastructure.md#agent-specific-orchestration-frameworks), data/ML orchestrators, [local resource schedulers](infrastructure.md#local-resource-schedulers) (Takt)
 - [Cloud Mac Hosting](infrastructure.md#cloud-mac-hosting)
 - [CI Runners for Agent Iteration](infrastructure.md#ci-runners-for-agent-iteration) — Blacksmith, Tenki Runners, Depot, Namespace, BuildJet, RunsOn, Ubicloud
 - [Self-Hosted Infrastructure](infrastructure.md#self-hosted-infrastructure) — GPU clouds, general clouds, [VPS for agents](infrastructure.md#vps-for-agents)
@@ -953,14 +956,28 @@ Publication dates of the primary sources that informed the polished pages. Compi
   *Most concrete public reverse-engineering of Claude Code's harness — transferable blueprint*
 - `2026-05-25` — [Andrej Karpathy joins Anthropic](https://x.com/karpathy/status/2056753169888334312)
   *Industry-signal post: the person who coined "vibe coding" and "agentic engineering" returns to R&D inside the lab that publishes most of the primary sources on this page*
+- `2026-12-07` — [Takt](https://takt.now/)
+  *Local resource scheduler for coding-agent workloads — first entry in the "schedule agents across your own machines" micro-category*
+- `2026-12-10` — [Lumo Code (Proton)](https://proton.me/lumo/code)
+  *Privacy-first terminal coding agent from Proton, open source, local models via Ollama / LM Studio*
+- `2026-12-15` — [Sakana Code and Fugu Max v2 release post](https://sakana.ai/sakana-code-release/)
+  *Open-source plugin-swappable harness + an orchestration model with trained-in cross-model routing — and unusually candid benchmark caveats*
+- `2026-12-16` — [Model Hardware Standard, with Arm](https://www.anthropic.com/news/model-hardware-standard-arm)
+  *Anthropic/Arm/Janelia spec for agents safely operating physical devices — the MCP moment for hardware, research preview*
 
-**Total: 45 dated primary sources.** See [Research Notes](research-notes.md) for the full structured digest per source (key claims, frameworks named, quotable lines, frameworks/concepts cataloged).
+**Total: 49 dated primary sources.** See [Research Notes](research-notes.md) for the full structured digest per source (key claims, frameworks named, quotable lines, frameworks/concepts cataloged).
 
 **Sources not in this timeline:** vendor / framework docs pages (no single publish date — continuously updated); GitHub repo READMEs (use last-commit date if needed); blog/newsletter homepages (use most-recent-post date); YouTube channels and podcast index pages. All catalogued in [Research Notes](research-notes.md) regardless.
 
 ---
 
 ## Site additions
+
+## 2026-12-24
+
+### Weekly new-projects scan — Sakana Code, Lumo Code, Takt, Model Hardware Standard
+
+[PR #65](https://github.com/opencolin/agentic-engineering/pull/65) — First run of the weekly new-projects scan (week ending Dec 21). [Sakana Code](approaches.md#sakana-code) and [Lumo Code](approaches.md#lumo-code) join Approaches and the terminal-CLI table; [Takt](infrastructure.md#local-resource-schedulers) starts a Local Resource Schedulers micro-category in Infrastructure; the [Model Hardware Standard](tool-design.md#beyond-software-the-model-hardware-standard-mhs) (Anthropic + Arm) lands in Tool Design as MCP's hardware sibling.
 
 ## 2026-07-15
 
@@ -1207,6 +1224,8 @@ Ordered by GitHub stars (descending).
 - [Composio Agent Orchestrator](#composio-agent-orchestrator) — 7.2K stars, best multi-agent parallelization
 - [AgentField](#agentfield) — 2K stars, open-source control plane with three nested failure loops
 - [Patchwork](#patchwork) — 1.6K stars, patchflows, closest open-source analog to Stripe's blueprints
+- [Sakana Code](#sakana-code) — new Dec 2026, Sakana AI's plugin-swappable harness with trained-in model routing (Fugu Max v2)
+- [Lumo Code](#lumo-code) — new Dec 2026, Proton's privacy-first terminal agent with local-model support
 
 ### Frameworks & SDKs
 
@@ -2737,6 +2756,33 @@ L1 (8 leadership agents reporting to the boss): Product Manager, Tech Lead, Desi
 
 ---
 
+## Sakana Code
+
+- **Type:** Open Source (core engine + CLI, Apache 2.0)
+- **GitHub:** https://github.com/SakanaAI/SakanaCode · **Docs:** https://sakana.ai/code/
+- **Origin:** Sakana AI (Tokyo); released December 15, 2026 alongside Fugu Max v2
+- **Sources:** [Release post](https://sakana.ai/sakana-code-release/) · [Product page](https://sakana.ai/code/)
+
+Sakana AI's open-source coding agent, framed explicitly as a *harness* — the layer that manages context, tool calls, and multi-step work. The control loop, toolset, middleware, and UI are all swappable as plugins; the system-prompt template is user-readable and rewritable; custom middleware can be written in WebAssembly. Desktop app is macOS-only; the CLI runs on macOS and Linux (Windows promised, no date).
+
+The differentiating bet is **model routing as a trained capability, not config**: the default model, **Fugu Max v2** ($1.00/M input, $4.50/M output, $0.10/M cached input), is an orchestration model trained end-to-end to send each piece of work to a suitable model from a mix of open, closed, and custom models, and to re-route mid-response on provider outage or terminal failure. Compare the [5-rule cost-discipline pattern](models.md#decision-rule-before-you-read-the-tables) — this moves that routing decision into the weights.
+
+**Benchmark caveats, per Sakana's own release post:** the headline 75.4% average (at $0.57/task) is vendor-run (3 repetitions per task) against competitor scores pulled from third-party leaderboards under their own settings; SWE-Fish 2.0 is an internal benchmark; SWE-PolyBench was excluded from the average after some runs lacked network isolation and agents downloaded reference fixes; and on Terminal-Bench-Science 0.1 the post itself concedes GPT-6.2 Astra scores clearly higher. Independent verification pending — treat as directional.
+
+---
+
+## Lumo Code
+
+- **Type:** Open Source
+- **GitHub:** https://github.com/ProtonLumo/lumo-code · **Docs:** https://proton.me/lumo/code
+- **Origin:** Proton; launched December 10, 2026 alongside the Lumo API
+
+Proton's terminal coding agent, positioned on privacy. Plain-language task in; it reads project files, makes changes, runs tests, and shows its work, with review-and-comment on diffs (Ctrl-R). Plan and Ask modes bound what it can do without permission. Supports Skills, memory, and MCP. **Hunting mode** monitors connected sources for errors and prepares draft merge requests — but never merges without approval, a conservative default worth noting against the [feedback-loop patterns](patterns.md).
+
+Models: Lumo's own (paid plans; Ultra includes $50/month API credits), other providers via BYO API keys (OpenAI, Anthropic, Google, DeepSeek), or fully local via Ollama / LM Studio — the local-model path is the point for Proton's audience.
+
+---
+
 ## Terminal coding CLIs
 
 The surface agents an engineer actually types into. Most of these are CLI harnesses around frontier models — you pick the CLI (the scaffolding, UX, permissions model, tool wiring) and plug in whichever model makes sense for the task. This is the list behind [Docking Station](https://github.com/opencolin/dockingstation), the containerized dev environment that ships all 25 of them side-by-side.
@@ -2758,6 +2804,8 @@ The short version: harness is the differentiator, not the model. Benchmark top-3
 | **Junie CLI** (`junie`) | JetBrains | JetBrains' terminal agent | [junie.jetbrains.com](https://junie.jetbrains.com) |
 | **OpenCode** (`opencode`) | Community | Multi-model TUI assistant (165K stars) | [opencode.ai](https://opencode.ai/docs) |
 | **Qwen Code** (`qwen`) | Alibaba | Qwen-backed coding assistant | [github.com/QwenLM/qwen-code](https://github.com/QwenLM/qwen-code) |
+| **Sakana Code** | Sakana AI | Plugin-swappable harness; Fugu Max v2 trained-in model routing | [sakana.ai/code](https://sakana.ai/code/) |
+| **Lumo Code** | Proton | Privacy-first terminal agent, local models via Ollama / LM Studio | [proton.me/lumo/code](https://proton.me/lumo/code) |
 | **Amazon Q CLI** (`q`) | AWS | AWS-integrated coding + cloud agent | [aws.amazon.com/q](https://aws.amazon.com/q) |
 | **Grok CLI** (`grok`) | Community | Open-source Grok terminal assistant | [github.com/superagent-ai/grok-cli](https://github.com/superagent-ai/grok-cli) |
 | **T3 Code** (`t3`) | Ping.gg / Theo | Coding-agent workspace launcher | [github.com/pingdotgg/t3code](https://github.com/pingdotgg/t3code) |
@@ -3869,6 +3917,10 @@ For the broader infrastructure layer (MCP servers, registries, gateways), see [I
 - [MCP spec](https://modelcontextprotocol.io) — the protocol itself
 
 Now, with MCP as the assumed substrate, the rest of this page is about *what makes the tools you ship over it actually good*.
+
+### Beyond software: the Model Hardware Standard (MHS)
+
+MCP standardized agents calling *software*. In December 2026 the tool surface formally extended to *hardware*: Anthropic and Arm announced the **Model Hardware Standard** ([announcement, Dec 16 2026](https://www.anthropic.com/news/model-hardware-standard-arm)) — a specification for agents to safely operate physical devices, developed with HHMI Janelia Research Campus, with Arm as co-developer of its networking features. One interface across heterogeneous devices, per-device safety limits, fleet-scale discovery (authorized agents can find and operate many devices across a network), and a footprint small enough to run on a low-power chip inside a temperature sensor. Early adopters: Infineon (chip compatibility), NXP (exploring), Universal Robots (agents programming its robots), AWS (adding support to Strands Agents), Oracle (exploring cloud robot coordination). Status: research preview; Anthropic, Arm, and Janelia say they are preparing to open-source the standard. If MCP's history repeats, this is the document to read before anyone ships a proprietary agent-to-device bridge.
 
 ---
 
@@ -6895,6 +6947,12 @@ Traditional data/ML orchestrators increasingly used for AI agent workflows.
 | **Dagster** | OSS + Cloud | Asset-first model, strong for data+AI pipelines |
 | **Apache Airflow / Astronomer** | OSS + managed | Industry-standard data orchestration |
 | **Flyte / Union.ai** | OSS + Cloud | Typed, reproducible ML pipelines, K8s-native |
+
+### Local Resource Schedulers
+
+A new micro-category: scheduling agent workloads across *your own* machines rather than a cloud. The problem is real — several coding agents running builds and tests in parallel will happily lock up a laptop.
+
+- **Takt** ([takt.now](https://takt.now/) · [github.com/crmne/takt](https://github.com/crmne/takt), AGPL-3.0) — introduced December 7, 2026 by Carmine Paolino; v0.4.0 and very early. A job scheduler that keeps your machine responsive while multiple coding agents (Claude Code, Codex, …) run heavy work: per-session memory limits, builds and tests run separately with their own limits, jobs queue when CPU / memory / GPU capacity runs out, each session gets its own scratch folder, and idle temp folders are cleared. Can send jobs to other idle machines you connect — a self-hosted counterpoint to the [CI runner vendors](#ci-runners-for-agent-iteration) and [cloud sandboxes](sandboxes.md) for the same "agents need somewhere to burn CPU" problem.
 
 ---
 

@@ -50,6 +50,10 @@ For the broader infrastructure layer (MCP servers, registries, gateways), see [I
 
 Now, with MCP as the assumed substrate, the rest of this page is about *what makes the tools you ship over it actually good*.
 
+### Beyond software: the Model Hardware Standard (MHS)
+
+MCP standardized agents calling *software*. In December 2026 the tool surface formally extended to *hardware*: Anthropic and Arm announced the **Model Hardware Standard** ([announcement, Dec 16 2026](https://www.anthropic.com/news/model-hardware-standard-arm)) — a specification for agents to safely operate physical devices, developed with HHMI Janelia Research Campus, with Arm as co-developer of its networking features. One interface across heterogeneous devices, per-device safety limits, fleet-scale discovery (authorized agents can find and operate many devices across a network), and a footprint small enough to run on a low-power chip inside a temperature sensor. Early adopters: Infineon (chip compatibility), NXP (exploring), Universal Robots (agents programming its robots), AWS (adding support to Strands Agents), Oracle (exploring cloud robot coordination). Status: research preview; Anthropic, Arm, and Janelia say they are preparing to open-source the standard. If MCP's history repeats, this is the document to read before anyone ships a proprietary agent-to-device bridge.
+
 ---
 
 ## What "good tool design" actually means

@@ -230,6 +230,12 @@ Traditional data/ML orchestrators increasingly used for AI agent workflows.
 | **Apache Airflow / Astronomer** | OSS + managed | Industry-standard data orchestration |
 | **Flyte / Union.ai** | OSS + Cloud | Typed, reproducible ML pipelines, K8s-native |
 
+### Local Resource Schedulers
+
+A new micro-category: scheduling agent workloads across *your own* machines rather than a cloud. The problem is real — several coding agents running builds and tests in parallel will happily lock up a laptop.
+
+- **Takt** ([takt.now](https://takt.now/) · [github.com/crmne/takt](https://github.com/crmne/takt), AGPL-3.0) — introduced December 7, 2026 by Carmine Paolino; v0.4.0 and very early. A job scheduler that keeps your machine responsive while multiple coding agents (Claude Code, Codex, …) run heavy work: per-session memory limits, builds and tests run separately with their own limits, jobs queue when CPU / memory / GPU capacity runs out, each session gets its own scratch folder, and idle temp folders are cleared. Can send jobs to other idle machines you connect — a self-hosted counterpoint to the [CI runner vendors](#ci-runners-for-agent-iteration) and [cloud sandboxes](sandboxes.md) for the same "agents need somewhere to burn CPU" problem.
+
 ---
 
 ## Cloud Mac Hosting
